@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ops! Página não encontrada 🌌</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body style="position: relative; overflow: hidden;">
+    <!-- Background Sparkles/Hearts container -->
+    <div class="decorations-container" id="decorations"></div>
+
+    <main class="app-container">
+        <section class="card active" style="justify-content: center; gap: 24px; padding: 32px 24px;">
+            <div class="emoji-header animate-float" style="font-size: 80px;">👽</div>
+            <h1 class="subtitle" style="font-size: 26px;">404: Rota Perdida no Cosmos</h1>
+            <p class="description" style="margin-bottom: 8px;">
+                Parece que você pegou um atalho errado pelo espaço-tempo. Nosso encontro secreto não está aqui!
+            </p>
+            <a href="index.html" class="btn btn-primary btn-pulse" style="text-decoration: none; max-width: 240px; margin-top: 12px;">
+                <span>Voltar ao Início 🚀</span>
+            </a>
+        </section>
+    </main>
+
+    <script>
+        // Simple float decoration spawning for 404 page
+        const container = document.getElementById('decorations');
+        const emojis = ['⭐', '✨', '🪐', '💫', '💖', '❤️'];
+        
+        function spawnDecoration() {
+            if (!container) return;
+            const item = document.createElement('div');
+            item.className = 'decoration-item';
+            item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            
+            const duration = 8 + Math.random() * 8;
+            item.style.animationDuration = duration + 's';
+            item.style.opacity = 0.25;
+            
+            container.appendChild(item);
+            setTimeout(() => item.remove(), duration * 1000);
+        }
+        
+        // Spawn initial ones
+        for (let i = 0; i < 6; i++) {
+            setTimeout(spawnDecoration, Math.random() * 2000);
+        }
+        setInterval(spawnDecoration, 1800);
+    </script>
+</body>
+</html>

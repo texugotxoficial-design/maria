@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Uma pergunta importante... ✨</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet (with cache-buster) -->
+    <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+    <!-- Background Sparkles/Hearts container -->
+    <div class="decorations-container" id="decorations"></div>
+
+    <main class="app-container">
+        <!-- SCREEN 1: Welcome/Envelope -->
+        <section class="card active" id="screen-intro">
+            <!-- Decorative Badge -->
+            <div class="exclusive-badge">
+                <span class="sparkle-icon">✨</span> MENSAGEM CONFIDENCIAL <span class="sparkle-icon">✨</span>
+            </div>
+
+            <h1 class="title font-accent">Para: Maria ❤️</h1>
+            <p class="description">O Departamento de Assuntos Altamente Secretos do Universo enviou esta carta criptografada. Digite a senha para abrir:</p>
+            
+            <!-- Interactive CSS Envelope -->
+            <div class="envelope-wrapper" id="intro-envelope">
+                <div class="envelope">
+                    <div class="envelope-pocket"></div>
+                    <div class="letter">
+                        <span class="letter-text font-accent">É hoje! 🫣</span>
+                        <span class="letter-heart">💖</span>
+                    </div>
+                    <!-- Premium Golden Wax Seal -->
+                    <div class="seal">
+                        <div class="seal-inner">
+                            <span class="seal-icon">🔒</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Password Terminal Card -->
+            <div class="password-terminal-card" id="pwd-box">
+                <div class="input-wrapper">
+                    <span class="input-icon">🔑</span>
+                    <input type="password" id="password-input" placeholder="Digite a senha ultra secreta... 🤫" autocomplete="off">
+                </div>
+                <p class="password-hint">Dica: uma criança linda 👶✨</p>
+                <p class="error-text" id="password-error" style="display: none;">Ops! Senha incorreta... 🧐</p>
+            </div>
+            
+            <button class="btn btn-primary btn-pulse" id="btn-open-envelope">
+                <span>Desbloquear Destino 🔮</span>
+                <span class="btn-arrow">→</span>
+            </button>
+        </section>
+
+        <!-- SCREEN 2: Date Choice -->
+        <section class="card" id="screen-date">
+            <div class="card-header-bar">
+                <button class="btn-back-arrow" id="btn-back-to-intro" aria-label="Voltar">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="emoji-header animate-float">📅</div>
+            <h2 class="subtitle">Quando a gente vai sair?</h2>
+            <p class="description">Selecione uma das opções abaixo com sabedoria (o destino já deu o spoiler de qualquer forma):</p>
+            
+            <div class="btn-group">
+                <button class="btn btn-option" data-date="hoje">
+                    <span class="btn-icon">⚡</span>
+                    <div class="btn-content">
+                        <strong>Hoje!</strong>
+                        <small>Aprovado pelas estrelas e por mim</small>
+                    </div>
+                </button>
+                <button class="btn btn-option" data-date="amanha">
+                    <span class="btn-icon">⏳</span>
+                    <div class="btn-content">
+                        <strong>Amanhã</strong>
+                        <small>Alto risco de arrependimento</small>
+                    </div>
+                </button>
+                <button class="btn btn-option" data-date="fds">
+                    <span class="btn-icon">🎉</span>
+                    <div class="btn-content">
+                        <strong>Final de semana</strong>
+                        <small>Muito longe, ansiedade não deixa</small>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: Acceptance Style -->
+        <section class="card" id="screen-style">
+            <div class="card-header-bar">
+                <button class="btn-back-arrow" id="btn-back-to-date" aria-label="Voltar">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="emoji-header animate-float">🤔</div>
+            <h2 class="subtitle">Qual é o plano de hoje?</h2>
+            <p class="description">Escolha como você quer ser mimada e alimentada hoje à noite:</p>
+            
+            <div class="style-grid">
+                <button class="style-card" data-style="aventura">
+                    <div class="style-emoji">🍟</div>
+                    <h3>Aventura Gulosa</h3>
+                    <p>Hambúrguer de respeito, batatas e debater teorias malucas.</p>
+                </button>
+                <button class="style-card" data-style="cafe">
+                    <div class="style-emoji">☕</div>
+                    <h3>Café & Fofocas S.A.</h3>
+                    <p>Cafézinho gourmet, doces e atualizar o dossiê da vida alheia.</p>
+                </button>
+                <button class="style-card" data-style="surpresa">
+                    <div class="style-emoji">🎁</div>
+                    <h3>Surpresa com Emoção</h3>
+                    <p>Você só aparece bonita. Eu escolho tudo e você finge choque!</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 3.5: Addons Selection -->
+        <section class="card" id="screen-addons">
+            <div class="card-header-bar">
+                <button class="btn-back-arrow" id="btn-back-to-style" aria-label="Voltar">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="emoji-header animate-float">😋</div>
+            <h2 class="subtitle">Algum extra especial?</h2>
+            <p class="description">Selecione o que você quer incluir para deixar o encontro perfeito (pode escolher mais de um!):</p>
+            
+            <div class="addons-list">
+                <button class="addon-card" data-addon="vinho">
+                    <div class="addon-checkbox"></div>
+                    <div class="addon-emoji">🍷</div>
+                    <div class="addon-info">
+                        <strong>Vinho</strong>
+                    </div>
+                </button>
+                <button class="addon-card" data-addon="lanche">
+                    <div class="addon-checkbox"></div>
+                    <div class="addon-emoji">🍔</div>
+                    <div class="addon-info">
+                        <strong>Lanche</strong>
+                    </div>
+                </button>
+                <button class="addon-card" data-addon="pizza">
+                    <div class="addon-checkbox"></div>
+                    <div class="addon-emoji">🍕</div>
+                    <div class="addon-info">
+                        <strong>Pizza</strong>
+                    </div>
+                </button>
+            </div>
+
+            <button class="btn btn-primary btn-pulse" id="btn-confirm-addons" style="margin-top: 24px;">
+                <span>Continuar ✨</span>
+            </button>
+        </section>
+
+        <!-- SCREEN 3.7: Music Selection -->
+        <section class="card" id="screen-music">
+            <div class="card-header-bar">
+                <button class="btn-back-arrow" id="btn-back-to-addons" aria-label="Voltar">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="emoji-header animate-float">🎸</div>
+            <h2 class="subtitle">E a trilha sonora?</h2>
+            <p class="description">Selecione as bandas e artistas que você quer ouvir no som (pode escolher várias!):</p>
+            
+            <div class="music-grid">
+                <button class="music-card" data-music="nirvana">
+                    <div class="music-emoji">🎸</div>
+                    <h3>Nirvana</h3>
+                </button>
+                <button class="music-card" data-music="bonjovi">
+                    <div class="music-emoji">🎤</div>
+                    <h3>Bon Jovi</h3>
+                </button>
+                <button class="music-card" data-music="metallica">
+                    <div class="music-emoji">⚡</div>
+                    <h3>Metallica</h3>
+                </button>
+                <button class="music-card" data-music="ironmaiden">
+                    <div class="music-emoji">💀</div>
+                    <h3>Iron Maiden</h3>
+                </button>
+                <button class="music-card" data-music="skillet">
+                    <div class="music-emoji">🦁</div>
+                    <h3>Skillet</h3>
+                </button>
+                <button class="music-card" data-music="avenged">
+                    <div class="music-emoji">🦇</div>
+                    <h3>Avenged Sevenfold</h3>
+                </button>
+                <button class="music-card" data-music="queen">
+                    <div class="music-emoji">👑</div>
+                    <h3>Queen</h3>
+                </button>
+                <button class="music-card" data-music="lana">
+                    <div class="music-emoji">🥀</div>
+                    <h3>Lana Del Rey</h3>
+                </button>
+            </div>
+
+            <button class="btn btn-primary btn-pulse" id="btn-confirm-music" style="margin-top: 16px;">
+                <span>Continuar ✨</span>
+            </button>
+        </section>
+
+        <!-- SCREEN 3.8: Time Selection -->
+        <section class="card" id="screen-time">
+            <div class="card-header-bar">
+                <button class="btn-back-arrow" id="btn-back-to-music" aria-label="Voltar">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="emoji-header animate-float">⏰</div>
+            <h2 class="subtitle">Que horas passo aí?</h2>
+            <p class="description">Escolha o melhor horário para hoje:</p>
+            
+            <div class="time-grid">
+                <button class="time-card" data-time="18:00">
+                    <span class="time-emoji">🌅</span>
+                    <strong>18:00</strong>
+                </button>
+                <button class="time-card" data-time="19:00">
+                    <span class="time-emoji">7️⃣</span>
+                    <strong>19:00</strong>
+                </button>
+                <button class="time-card" data-time="20:00">
+                    <span class="time-emoji">8️⃣</span>
+                    <strong>20:00</strong>
+                </button>
+                <button class="time-card" data-time="21:00">
+                    <span class="time-emoji">9️⃣</span>
+                    <strong>21:00</strong>
+                </button>
+                <button class="time-card" data-time="A combinar" style="grid-column: span 2;">
+                    <span class="time-emoji">💬</span>
+                    <strong>A combinar</strong>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: Confirmation & Send -->
+        <section class="card" id="screen-confirm">
+            <div class="emoji-header animate-bounce">🥳</div>
+            <h2 class="subtitle font-accent">A Maria aceitou! 🎉</h2>
+            <div class="confirmation-summary">
+                <p>O destino foi selado com sucesso! Combinado para:</p>
+                <div class="summary-badge">
+                    <span id="summary-date">HOJE 📅</span>
+                </div>
+                <div class="summary-badge bg-secondary">
+                    <span id="summary-style">Modo Surpresa 🎁</span>
+                </div>
+                <!-- Addons Summary Badge -->
+                <div class="summary-badge bg-addons" id="badge-addons-container" style="display: none;">
+                    <span id="summary-addons">Adicionais: Nível Master 🍷🍕</span>
+                </div>
+                <!-- Music Summary Badge -->
+                <div class="summary-badge bg-music" id="badge-music-container" style="display: none;">
+                    <span id="summary-music">Música: Nirvana 🎸</span>
+                </div>
+            </div>
+            
+            <!-- Hype Meter Section -->
+            <div class="hype-container">
+                <span class="hype-title">🔥 Nível de Animação:</span>
+                <div class="hype-slider-wrapper">
+                    <input type="range" min="1" max="5" value="3" class="hype-slider" id="hype-slider">
+                    <div class="hype-label" id="hype-label">Super Animada! 😍</div>
+                </div>
+            </div>
+
+            <button class="btn btn-success btn-pulse" id="btn-send-whatsapp" style="margin-top: 18px;">
+                <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.473 1.452 5.38 1.453 5.541 0 10.051-4.509 10.055-10.05.002-2.684-1.038-5.207-2.93-7.099C17.26 1.566 14.74 1.523 12.01 1.523c-5.545 0-10.057 4.51-10.061 10.05-.001 1.92.503 3.791 1.46 5.405l-.995 3.635 3.72-.975zm11.367-7.784c-.302-.151-1.786-.882-2.062-.983-.277-.1-.478-.151-.68.151-.2.302-.78.983-.956 1.184-.176.201-.352.226-.654.076-.301-.15-1.272-.469-2.423-1.496-.895-.798-1.5-1.784-1.676-2.086-.176-.302-.019-.465.132-.615.136-.135.302-.352.453-.528.151-.176.201-.302.302-.503.101-.201.05-.378-.025-.529-.076-.151-.68-1.637-.932-2.241-.246-.59-.496-.51-.68-.52l-.579-.01c-.201 0-.528.075-.805.378-.276.302-1.057 1.033-1.057 2.52 0 1.485 1.082 2.92 1.232 3.122.15.201 2.13 3.253 5.16 4.561.72.311 1.282.497 1.72.637.724.23 1.382.197 1.902.12.58-.087 1.787-.73 2.038-1.436.252-.705.252-1.309.176-1.436-.076-.127-.277-.201-.579-.352z"/>
+                </svg>
+                <span>Enviar resposta no Zap! 🚀</span>
+            </button>
+            
+            <button class="btn-back" id="btn-restart">Mudei de ideia, escolher outro estilo</button>
+        </section>
+    </main>
+
+    <!-- FUNNY DIVERSION MODAL -->
+    <div class="modal-overlay" id="date-modal">
+        <div class="modal-content animate-pop">
+            <div class="modal-header">
+                <span class="modal-alert-icon">🚨</span>
+                <h3 class="modal-title">ALERTA DO UNIVERSO!</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modal-error-message">Erro na linha do tempo...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-modal-close">Fazer o quê... Vamos HOJE! ❤️</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Script (with cache-buster) -->
+    <script src="script.js?v=9"></script>
+</body>
+</html>
